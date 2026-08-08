@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+npm-debug.log*
+Dockerfile
+.dockerignore
+.env
+.env*
+README.md
+AGENTS.md
+CLAUDE.md
+coverage
+.vercel
+.openai
