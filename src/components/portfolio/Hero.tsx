@@ -5,16 +5,17 @@ import { OrbitField } from "./OrbitField";
 const focusAreas = [
   "Systems Administration",
   "Infrastructure",
-  "AI-Assisted Development",
 ];
 
 const orbitNodes = [
-  { label: "SCCM", className: "left-2 top-12 bg-white" },
-  { label: "Active Directory", className: "right-0 top-20 bg-[var(--surface-soft)]" },
-  { label: "Docker", className: "bottom-16 left-4 bg-[var(--surface-lavender)]" },
-  { label: "Unraid", className: "bottom-8 right-16 bg-white" },
-  { label: "Supabase", className: "left-24 top-2 bg-[var(--surface-pink)]" },
-  { label: "Google Admin", className: "right-8 bottom-32 bg-white" },
+  { label: "SCCM", className: "left-[8%] top-[10%] bg-white" },
+  { label: "Active Directory", className: "right-[4%] top-[10%] bg-[var(--surface-soft)]" },
+  { label: "Microsoft Intune", className: "left-[2%] top-[25%] bg-[var(--surface-lavender)]" },
+  { label: "Microsoft Entra", className: "right-[2%] top-[25%] bg-white" },
+  { label: "Cisco CUCM", className: "left-[2%] bottom-[25%] bg-[var(--surface-pink)]" },
+  { label: "Microsoft 365", className: "right-[2%] bottom-[25%] bg-[var(--surface-soft)]" },
+  { label: "Docker", className: "left-[8%] bottom-[10%] bg-[var(--surface-lavender)]" },
+  { label: "Google Admin", className: "right-[4%] bottom-[10%] bg-white" },
 ];
 
 export function Hero() {

@@ -258,9 +258,6 @@ export function OrbitField({ nodes }: OrbitFieldProps) {
         />
       ))}
 
-      <div className="absolute bottom-0 left-1/2 w-[82%] -translate-x-1/2 rounded-[999px] bg-white/78 px-5 py-4 text-center text-sm leading-6 text-[var(--ink-soft)] shadow-[0_22px_60px_rgba(91,134,171,0.16)] backdrop-blur">
-        School IT, home lab projects, and software experiments.
-      </div>
     </div>
   );
 }

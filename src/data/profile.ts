@@ -2,14 +2,14 @@ import type { NavigationItem, Profile } from "./types";
 
 export const profile: Profile = {
   name: "Logan Nester",
-  role: "Technology Coordinator",
+  role: "IT Support Analyst at KMK Law",
   location: "Cincinnati, Ohio",
   headline: "Systems Administration / Infrastructure / AI-Assisted Development",
   summary:
-    "Technology Coordinator who likes solving problems, building things, and learning as I go.",
+    "IT Support Analyst working across help desk support and systems administration.",
   about: [
-    "I'm Logan Nester, a Technology Coordinator for a school district in the Cincinnati area. My job can be anything from replacing a broken Chromebook screen to rebuilding SIS imports so student data flows cleanly into district apps.",
-    "I also spend a lot of time doing junior sysadmin work, building GPOs, deploying software through SCCM, creating driver packages for PXE imaging, and recently building a full task sequence for a new gaming lab.",
+    "I'm Logan Nester, an IT Support Analyst at KMK Law in Cincinnati. I handle day-to-day help desk work, from troubleshooting Windows issues to helping staff with accounts, printers, and phones.",
+    "I also work alongside our systems administrator, deploying Windows devices and updates through SCCM, maintaining Group Policy, and managing user and computer accounts in Active Directory. Before KMK, I supported schools at Monroe and Wyoming.",
     "I like getting thrown into problems I haven't seen before, figuring them out, and learning something new along the way.",
   ],
   email: "lrnester1@gmail.com",

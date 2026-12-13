@@ -37,6 +37,18 @@ The container listens on port `3000` internally and includes a health check at:
 /api/health
 ```
 
+## Production Deployment
+
+This project is built with Next.js and Docker. Production images are built by GitHub Actions on pushes to the `main` branch and published to GitHub Container Registry.
+
+The production image is:
+
+```text
+ghcr.io/logdenmorrow/portfolio-website:latest
+```
+
+Production deployment runs this image as a Docker container on the server, with traffic routed through Nginx Proxy Manager.
+
 ## Resume
 
 The current resume file is expected at:

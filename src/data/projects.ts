@@ -124,4 +124,52 @@ export const projects: Project[] = [
       "Portfolio deployment story",
     ],
   },
+  {
+    id: "kmk-windows-25h2",
+    slug: "kmk-windows-25h2",
+    title: "Windows 11 Enterprise 25H2 Deployment",
+    eyebrow: "KMK Law",
+    status: "Deployment engineering",
+    summary:
+      "Updated SCCM workflows for clean imaging and in-place upgrades to Windows 11 Enterprise 25H2 across HP desktops and Lenovo ThinkPads.",
+    description: [
+      "I corrected model targeting and driver package references, then used task sequence logs and compliance baselines to check what actually installed. When an Ethernet driver step failed because it expected WinPE, I added model-specific installers to run after the upgrade reboot.",
+      "On a ThinkPad, Windows Setup failed because the driver path never resolved. I added a targeted package download and verified that Setup received a valid local path. A later boot-phase rollback remained open as a separate issue.",
+    ],
+    technologies: ["SCCM", "Windows 11", "WinPE", "PowerShell", "WMI", "PnPUtil"],
+    responsibilities: ["Update task sequences", "Validate driver installation", "Troubleshoot upgrade failures"],
+    futureCaseStudy: [],
+  },
+  {
+    id: "kmk-modern-standby",
+    slug: "kmk-modern-standby",
+    title: "Laptop Battery Drain Investigation",
+    eyebrow: "KMK Law",
+    status: "Employee pilot",
+    summary:
+      "Traced excessive battery drain during Modern Standby on Lenovo ThinkPads and piloted a PowerShell workaround through SCCM.",
+    description: [
+      "SleepStudy and Windows Performance Recorder traces showed repeated Wi-Fi power transitions. I packaged a model-specific workaround and created separate SCCM checks for whether the script ran successfully and whether the settings were active on the laptop.",
+      "In selected tests on the same laptop, average sleep power dropped from 4.29–4.70 W to 0.51 W. Results varied in later sessions, so I expanded the pilot and sent the evidence to Lenovo while the underlying cause remained open.",
+    ],
+    technologies: ["SleepStudy", "Windows Performance Recorder", "ETW", "PowerShell", "SCCM"],
+    responsibilities: ["Analyze power traces", "Deploy remediation", "Validate live settings", "Escalate to Lenovo"],
+    futureCaseStudy: [],
+  },
+  {
+    id: "kmk-cisco-call-screening",
+    slug: "kmk-cisco-call-screening",
+    title: "Targeted Call Screening with Cisco",
+    eyebrow: "KMK Law",
+    status: "Deployed",
+    summary:
+      "Added a Press 1 screening prompt for one public line while preserving the employee's number and direct internal dialing.",
+    description: [
+      "I traced the inbound SIP call path using Cisco call detail records, then built a dedicated Unity Connection call handler. An exact match in CUCM sent only the intended public number to the prompt and left the shared inbound route in place.",
+      "I verified external screening and direct internal dialing after cutover and documented the tests and rollback in a reusable service desk runbook.",
+    ],
+    technologies: ["Cisco CUCM", "Cisco Unity Connection", "SIP", "CDR Analysis and Reporting"],
+    responsibilities: ["Trace inbound calls", "Configure screening", "Test cutover", "Document rollback"],
+    futureCaseStudy: [],
+  },
 ];

@@ -17,6 +17,11 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
+LABEL org.opencontainers.image.title="Logan Nester Portfolio" \
+      org.opencontainers.image.description="Personal Next.js portfolio website" \
+      org.opencontainers.image.source="https://github.com/logdenmorrow/portfolio-website" \
+      com.centurylinklabs.watchtower.enable="true"
+
 RUN addgroup -S nodejs && adduser -S nextjs -G nodejs
 
 COPY --from=builder /app/public ./public

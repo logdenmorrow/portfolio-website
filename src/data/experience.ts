@@ -2,14 +2,28 @@ import type { Experience } from "./types";
 
 export const experience: Experience[] = [
   {
+    organization: "KMK Law",
+    role: "IT Support Analyst",
+    location: "Cincinnati, Ohio",
+    dates: "October 2026 - Present",
+    summary:
+      "Handle day-to-day help desk support at a Cincinnati law firm and work alongside the systems administrator on endpoint and infrastructure tasks.",
+    bullets: [
+      "Troubleshoot Windows issues, deploy Windows endpoints, and manage Windows and driver updates through SCCM.",
+      "Maintain Group Policy Objects and administer user and computer accounts in Active Directory.",
+      "Manage print servers and printer queues.",
+      "Administer Cisco Unified Communications Manager for IP phones and Cisco Unity Connection for voicemail.",
+    ],
+  },
+  {
     organization: "Forward Edge",
     role: "Technology Coordinator",
     clientOrSite: "Monroe Local Schools",
     location: "Cincinnati, Ohio",
-    dates: "May 2025 - Present",
+    dates: "May 2025 - October 2026",
     details: [
-      "My job is a little bit of everything. Some days I'm fixing a Chromebook a student managed to destroy, and other days I'm working on SCCM deployments, Group Policy, account sync issues, printing systems, camera projects, or whatever else the district needs.",
-      "The part I enjoy most is the more advanced systems work: building out deployments, fixing messy infrastructure, and taking on projects where I have to learn something new and figure it out as I go.",
+      "I handled a little bit of everything, from Chromebook repairs to SCCM deployments, Group Policy, account sync issues, printing systems, and camera projects.",
+      "The part I enjoyed most was the systems work: building out deployments, troubleshooting infrastructure, and taking on projects that gave me something new to learn.",
     ],
     bullets: [
       "Reworked Active Directory and Google Admin structure to make account and device management cleaner.",

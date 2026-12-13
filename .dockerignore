@@ -1,4 +1,5 @@
 .git
+.github
 .next
 node_modules
 npm-debug.log*
@@ -11,4 +12,14 @@ AGENTS.md
 CLAUDE.md
 coverage
 .vercel
+.codex
 .openai
+public/RESUME_TODO.txt
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.cache
+.vscode
+.idea
+output
+tmp

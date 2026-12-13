@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Logan Nester",
   },
   description:
-    "Personal technical portfolio for Logan Nester, a Cincinnati-based Technology Coordinator focused on systems administration, infrastructure, endpoint management, and AI-assisted development.",
+    "Personal technical portfolio for Logan Nester, an IT Support Analyst at KMK Law in Cincinnati focused on systems administration, infrastructure, and endpoint management.",
   applicationName: "Logan Nester Portfolio",
   authors: [{ name: "Logan Nester" }],
   creator: "Logan Nester",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title:
       "Logan Nester | Systems Administration, Infrastructure & AI-Assisted Development",
     description:
-      "Cincinnati Technology Coordinator operating production IT systems and building technical projects with AI coding agents.",
+      "Logan Nester, IT Support Analyst at KMK Law in Cincinnati, working across help desk support and systems administration.",
     locale: "en_US",
   },
   robots: {
