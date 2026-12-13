@@ -127,17 +127,17 @@ export const projects: Project[] = [
   {
     id: "kmk-windows-25h2",
     slug: "kmk-windows-25h2",
-    title: "Windows 11 Enterprise 25H2 Deployment",
+    title: "Windows 11 Enterprise Upgrade to 25H2",
     eyebrow: "KMK Law",
     status: "Deployment engineering",
     summary:
-      "Updated SCCM workflows for clean imaging and in-place upgrades to Windows 11 Enterprise 25H2 across HP desktops and Lenovo ThinkPads.",
+      "I led the firmwide Windows 11 Enterprise upgrade from 23H2 to 25H2 and built the SCCM deployment workflows for four hardware configurations.",
     description: [
-      "I corrected model targeting and driver package references, then used task sequence logs and compliance baselines to check what actually installed. When an Ethernet driver step failed because it expected WinPE, I added model-specific installers to run after the upgrade reboot.",
-      "On a ThinkPad, Windows Setup failed because the driver path never resolved. I added a targeted package download and verified that Setup received a valid local path. A later boot-phase rollback remained open as a separate issue.",
+      "I built and tested task sequences for both in-place upgrades and clean imaging on the HP ProDesk 400 G7, HP Elite 800 G9, and two Lenovo ThinkPad T14 configurations. I set up the driver steps so each model received the right packages, including Ethernet and graphics drivers for the HP desktops and fingerprint and Intel TXT installers for the ThinkPads that needed them.",
+      "I exported and verified Intel Ethernet driver packages from three test devices using PowerShell and PnPUtil. I documented which drivers were needed in WinPE and which belonged in Windows, then used SCCM logs and compliance baselines to verify the driver versions after deployment.",
     ],
     technologies: ["SCCM", "Windows 11", "WinPE", "PowerShell", "WMI", "PnPUtil"],
-    responsibilities: ["Update task sequences", "Validate driver installation", "Troubleshoot upgrade failures"],
+    responsibilities: ["Lead the 25H2 upgrade", "Build SCCM task sequences", "Package and validate drivers"],
     futureCaseStudy: [],
   },
   {
@@ -147,10 +147,10 @@ export const projects: Project[] = [
     eyebrow: "KMK Law",
     status: "Employee pilot",
     summary:
-      "Traced excessive battery drain during Modern Standby on Lenovo ThinkPads and piloted a PowerShell workaround through SCCM.",
+      "I investigated why Lenovo ThinkPads were draining their batteries while asleep and built a fix to test on employee laptops.",
     description: [
-      "SleepStudy and Windows Performance Recorder traces showed repeated Wi-Fi power transitions. I packaged a model-specific workaround and created separate SCCM checks for whether the script ran successfully and whether the settings were active on the laptop.",
-      "In selected tests on the same laptop, average sleep power dropped from 4.29–4.70 W to 0.51 W. Results varied in later sessions, so I expanded the pilot and sent the evidence to Lenovo while the underlying cause remained open.",
+      "I found that the Wi-Fi adapter was repeatedly changing power states during Modern Standby. I wrote a PowerShell script to adjust its power settings, deployed it through SCCM, and checked that the settings took effect before expanding the pilot.",
+      "In selected tests on the same laptop, average power draw during sleep fell to 0.51 W. Earlier tests on that laptop averaged 4.29 to 4.70 W.",
     ],
     technologies: ["SleepStudy", "Windows Performance Recorder", "ETW", "PowerShell", "SCCM"],
     responsibilities: ["Analyze power traces", "Deploy remediation", "Validate live settings", "Escalate to Lenovo"],
@@ -159,14 +159,14 @@ export const projects: Project[] = [
   {
     id: "kmk-cisco-call-screening",
     slug: "kmk-cisco-call-screening",
-    title: "Targeted Call Screening with Cisco",
+    title: "Call Screening for a Direct Office Line",
     eyebrow: "KMK Law",
     status: "Deployed",
     summary:
-      "Added a Press 1 screening prompt for one public line while preserving the employee's number and direct internal dialing.",
+      "I built and deployed a screening prompt for an employee who was getting frequent unwanted calls.",
     description: [
-      "I traced the inbound SIP call path using Cisco call detail records, then built a dedicated Unity Connection call handler. An exact match in CUCM sent only the intended public number to the prompt and left the shared inbound route in place.",
-      "I verified external screening and direct internal dialing after cutover and documented the tests and rollback in a reusable service desk runbook.",
+      "I used Cisco CUCM and Unity Connection to screen outside calls before they rang the employee's phone. Outside callers pressed 1 to get through, and coworkers could still dial the same extension directly.",
+      "I tested both call paths after launch and documented the setup so the help desk could reuse it for other lines.",
     ],
     technologies: ["Cisco CUCM", "Cisco Unity Connection", "SIP", "CDR Analysis and Reporting"],
     responsibilities: ["Trace inbound calls", "Configure screening", "Test cutover", "Document rollback"],

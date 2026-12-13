@@ -5,7 +5,7 @@ export const experience: Experience[] = [
     organization: "KMK Law",
     role: "IT Support Analyst",
     location: "Cincinnati, Ohio",
-    dates: "October 2026 - Present",
+    dates: "October 2026 to Present",
     summary:
       "Handle day-to-day help desk support at a Cincinnati law firm and work alongside the systems administrator on endpoint and infrastructure tasks.",
     bullets: [
@@ -20,7 +20,7 @@ export const experience: Experience[] = [
     role: "Technology Coordinator",
     clientOrSite: "Monroe Local Schools",
     location: "Cincinnati, Ohio",
-    dates: "May 2025 - October 2026",
+    dates: "May 2025 to October 2026",
     details: [
       "I handled a little bit of everything, from Chromebook repairs to SCCM deployments, Group Policy, account sync issues, printing systems, and camera projects.",
       "The part I enjoyed most was the systems work: building out deployments, troubleshooting infrastructure, and taking on projects that gave me something new to learn.",
@@ -37,7 +37,7 @@ export const experience: Experience[] = [
     role: "Onsite IT Technician",
     clientOrSite: "Wyoming City Schools",
     location: "Cincinnati, Ohio",
-    dates: "February 2024 - May 2025",
+    dates: "February 2024 to May 2025",
     summary:
       "This was where I learned the fundamentals of school IT and got my first real hands-on networking experience.",
     details: [
