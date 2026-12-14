@@ -131,10 +131,10 @@ export const projects: Project[] = [
     eyebrow: "KMK Law",
     status: "Deployment engineering",
     summary:
-      "I led KMK Law's move to Windows 11 Enterprise 25H2. Devices were running versions from 22H2 through 24H2, so I built SCCM workflows to bring them onto one standard.",
+      "I led KMK Law’s upgrade to Windows 11 Enterprise 25H2. The firm had devices running 22H2, 23H2, and 24H2, so the project meant bringing several versions of Windows onto one standard. I built a task sequence for in place upgrades so that devices would not need to be freshly imaged and also built a task sequence for freshly imaged, new devices to keep everything standard firm wide.",
     description: [
-      "I built and tested SCCM task sequences for in-place upgrades and clean imaging across two HP desktop models and two Lenovo ThinkPad T14 configurations. I reviewed 66 driver and hardware support entries across the four configurations and made sure SCCM targeted the right packages for each.",
-      "I exported active Intel Ethernet drivers from three test devices and checked their versions against the package files. I also added fingerprint and Intel TXT installers for one ThinkPad configuration and set up SCCM compliance checks to verify those versions after deployment.",
+      "The rollout covered four hardware configurations: two HP desktop models and two Lenovo ThinkPad T14 generations. I created 66 driver packages and tested each individually, then set up both task sequences so each model received the right drivers, whether it was being upgraded or imaged from scratch.",
+      "I tested the workflows on the different models and used SCCM logs and compliance checks (configuration items for each driver and a configuration baseline to line up with) to confirm which drivers were actually installed. That gave me a consistent way to check the results across different hardware and starting versions of Windows, and a repeatable process the IT team could use for future upgrades and reimages.",
     ],
     technologies: ["SCCM", "Windows 11", "WinPE", "PowerShell", "WMI", "PnPUtil"],
     responsibilities: ["Lead the 25H2 upgrade", "Build SCCM task sequences", "Package and validate drivers"],
