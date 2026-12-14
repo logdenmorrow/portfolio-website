@@ -131,10 +131,10 @@ export const projects: Project[] = [
     eyebrow: "KMK Law",
     status: "Deployment engineering",
     summary:
-      "I led the firmwide Windows 11 Enterprise upgrade from 23H2 to 25H2 and built the SCCM deployment workflows for four hardware configurations.",
+      "I led KMK Law's move to Windows 11 Enterprise 25H2. Devices were running versions from 22H2 through 24H2, so I built SCCM workflows to bring them onto one standard.",
     description: [
-      "I built and tested task sequences for both in-place upgrades and clean imaging on the HP ProDesk 400 G7, HP Elite 800 G9, and two Lenovo ThinkPad T14 configurations. I set up the driver steps so each model received the right packages, including Ethernet and graphics drivers for the HP desktops and fingerprint and Intel TXT installers for the ThinkPads that needed them.",
-      "I exported and verified Intel Ethernet driver packages from three test devices using PowerShell and PnPUtil. I documented which drivers were needed in WinPE and which belonged in Windows, then used SCCM logs and compliance baselines to verify the driver versions after deployment.",
+      "I built and tested SCCM task sequences for in-place upgrades and clean imaging across two HP desktop models and two Lenovo ThinkPad T14 configurations. I reviewed 66 driver and hardware support entries across the four configurations and made sure SCCM targeted the right packages for each.",
+      "I exported active Intel Ethernet drivers from three test devices and checked their versions against the package files. I also added fingerprint and Intel TXT installers for one ThinkPad configuration and set up SCCM compliance checks to verify those versions after deployment.",
     ],
     technologies: ["SCCM", "Windows 11", "WinPE", "PowerShell", "WMI", "PnPUtil"],
     responsibilities: ["Lead the 25H2 upgrade", "Build SCCM task sequences", "Package and validate drivers"],
