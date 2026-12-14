@@ -18,7 +18,7 @@ export function Projects() {
 
         <article
           className="workspace-card workspace-card-float grid items-start gap-8 overflow-hidden rounded-[2.5rem] bg-white p-5 shadow-[0_30px_90px_rgba(91,134,171,0.16)] sm:p-7 lg:grid-cols-[1fr_1fr]"
-          style={{ animationDelay: "0.15s" }}
+          style={{ animationDelay: "-1s" }}
         >
           <div className="relative">
             <p className="w-fit rounded-full bg-[var(--surface-soft)] px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--cyan-deep)]">
@@ -51,15 +51,12 @@ export function Projects() {
           </figure>
         </article>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-2">
+        <div className="mt-10 grid gap-x-6 gap-y-10 lg:grid-cols-2">
           {supportingProjects.map((project, index) => (
-            <div
-              key={project.id}
-              className={index === 1 ? "lg:translate-y-10" : ""}
-            >
+            <div key={project.id}>
               <article
                 className="workspace-card workspace-card-float relative h-full overflow-hidden rounded-[2rem] bg-white/78 p-6 shadow-[0_24px_70px_rgba(91,134,171,0.13)] backdrop-blur"
-                style={{ animationDelay: `${0.7 + index * 0.55}s` }}
+                style={{ animationDelay: `-${1.4 + index * 1.15}s`, animationDuration: `${7 + index * 0.45}s` }}
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
