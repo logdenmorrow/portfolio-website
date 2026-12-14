@@ -8,7 +8,7 @@ export function Projects() {
   const [featuredProject, ...supportingProjects] = projects;
 
   return (
-    <section id="projects" className="relative overflow-hidden py-24">
+    <section id="projects" className="section-drift relative isolate overflow-hidden py-14 sm:py-24">
       <div className="absolute inset-x-0 top-0 h-24 rounded-b-[50%] bg-white/70" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -52,7 +52,7 @@ export function Projects() {
           </figure>
         </FloatingProjectCard>
 
-        <div className="mt-16 grid items-start gap-x-12 gap-y-16 lg:grid-cols-2">
+        <div className="mt-9 grid items-start gap-x-12 gap-y-9 lg:mt-16 lg:gap-y-16 lg:grid-cols-2">
           {supportingProjects.map((project, index) => (
               <FloatingProjectCard
                 key={project.id}
@@ -64,7 +64,7 @@ export function Projects() {
                     <p className="w-fit rounded-full bg-[var(--surface-lavender)] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--cyan-deep)]">
                       {project.eyebrow}
                     </p>
-                    <h3 className="mt-4 text-3xl font-semibold tracking-tight text-[var(--foreground)]">
+                    <h3 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--foreground)]">
                       {project.title}
                     </h3>
                   </div>

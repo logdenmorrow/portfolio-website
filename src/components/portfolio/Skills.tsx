@@ -17,7 +17,7 @@ function relationClassNames(ids: string[] | undefined) {
 
 export function Skills() {
   return (
-    <section id="skills" className="overflow-hidden py-24">
+    <section id="skills" className="overflow-hidden py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Skills"
@@ -39,13 +39,12 @@ export function Skills() {
                 <h3 className="skill-cluster-heading w-fit rounded-full bg-[var(--foreground)] px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-white">
                   {category}
                 </h3>
-                <div className="skill-cluster-pills flex flex-wrap gap-3">
+                <div className="skill-cluster-pills flex flex-wrap gap-2 sm:gap-x-5 sm:gap-y-6">
                   {categorySkills.map((skill, index) => (
                     <span
                       key={skill.name}
-                      className={`skill-motion-pill ${relationClassNames(skill.relatedProjectIds)} ${relationClassNames(skill.relatedExperienceIds)} rounded-full px-5 py-3 text-sm font-semibold shadow-[0_14px_34px_rgba(91,134,171,0.12)] ${categoryStyles[category]} ${
-                        index % 3 === 1 ? "lg:translate-y-2" : ""
-                      }`}
+                      className={`skill-motion-pill ${relationClassNames(skill.relatedProjectIds)} ${relationClassNames(skill.relatedExperienceIds)} rounded-full px-3 py-2 text-sm sm:px-5 sm:py-3 font-semibold shadow-[0_14px_34px_rgba(91,134,171,0.12)] ${categoryStyles[category]}`}
+                      style={{ animationDelay: `-${index * 0.7 + rowIndex}s`, animationDuration: `${5 + (index % 5) * 0.6}s` }}
                       title={
                         skill.relatedProjectIds?.length
                           ? `Related project: ${skill.relatedProjectIds.join(", ")}`

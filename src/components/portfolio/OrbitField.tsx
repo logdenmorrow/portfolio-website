@@ -1,263 +1,158 @@
 "use client";
 
-import {
-  motion,
-  type MotionValue,
-  useAnimationFrame,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "motion/react";
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { Bodies, Body, Composite, Engine } from "matter-js";
+import { useEffect, useRef } from "react";
 
 type OrbitNode = {
   label: string;
   className: string;
 };
 
-type OrbitFieldProps = {
-  nodes: OrbitNode[];
-};
-
-type PointerState = {
-  active: boolean;
-  fine: boolean;
-};
-
-type OrbitNodePillProps = {
-  node: OrbitNode;
-  index: number;
-  pointerX: MotionValue<number>;
-  pointerY: MotionValue<number>;
-  pointerStateRef: RefObject<PointerState>;
-};
-
-const driftProfiles = [
-  { x: 24, y: 16, rotate: 0.8, duration: 5200, phase: 0.2 },
-  { x: -18, y: 25, rotate: -0.7, duration: 6800, phase: 1.5 },
-  { x: 21, y: -22, rotate: 0.9, duration: 4600, phase: 2.7 },
-  { x: -26, y: -14, rotate: -0.8, duration: 7600, phase: 3.9 },
-  { x: 15, y: 28, rotate: 0.6, duration: 5900, phase: 5.1 },
-  { x: -22, y: 19, rotate: -0.9, duration: 8100, phase: 0.8 },
-];
-
-const POINTER_RADIUS = 170;
-const MAX_REPEL = 34;
-
-function OrbitNodePill({
-  node,
-  index,
-  pointerX,
-  pointerY,
-  pointerStateRef,
-}: OrbitNodePillProps) {
-  const nodeRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-  const [hovered, setHovered] = useState(false);
-
-  const xTarget = useMotionValue(0);
-  const yTarget = useMotionValue(0);
-  const rotateTarget = useMotionValue(0);
-  const scaleTarget = useMotionValue(1);
-
-  const x = useSpring(xTarget, { stiffness: 120, damping: 18, mass: 0.8 });
-  const y = useSpring(yTarget, { stiffness: 120, damping: 18, mass: 0.8 });
-  const rotate = useSpring(rotateTarget, {
-    stiffness: 110,
-    damping: 20,
-    mass: 0.8,
-  });
-  const scale = useSpring(scaleTarget, {
-    stiffness: 180,
-    damping: 18,
-    mass: 0.7,
-  });
-
-  useAnimationFrame((time) => {
-    if (reducedMotion) {
-      xTarget.set(0);
-      yTarget.set(0);
-      rotateTarget.set(0);
-      scaleTarget.set(1);
-      return;
-    }
-
-    const profile = driftProfiles[index % driftProfiles.length];
-    const cycle = (time / profile.duration) * Math.PI * 2 + profile.phase;
-    const arc = Math.sin(cycle * 0.52 + profile.phase) * 6;
-    let proximity = 0;
-    let repelX = 0;
-    let repelY = 0;
-
-    if (pointerStateRef.current.active && pointerStateRef.current.fine) {
-      const rect = nodeRef.current?.getBoundingClientRect();
-
-      if (rect) {
-        const nodeCenterX = rect.left + rect.width / 2;
-        const nodeCenterY = rect.top + rect.height / 2;
-        const deltaX = nodeCenterX - pointerX.get();
-        const deltaY = nodeCenterY - pointerY.get();
-        const distance = Math.max(Math.hypot(deltaX, deltaY), 1);
-
-        proximity = Math.max(0, 1 - distance / POINTER_RADIUS);
-
-        if (!hovered && proximity > 0) {
-          const repel = proximity * MAX_REPEL;
-          repelX = (deltaX / distance) * repel;
-          repelY = (deltaY / distance) * repel;
-        }
-      }
-    }
-
-    const settle = hovered ? 0 : Math.max(0.35, 1 - proximity * 0.58);
-    const idleX = (Math.sin(cycle) * profile.x + arc) * settle;
-    const idleY = Math.cos(cycle * 0.84) * profile.y * settle;
-    const idleRotate = Math.sin(cycle * 0.7) * profile.rotate * settle;
-
-    xTarget.set(hovered ? 0 : idleX + repelX);
-    yTarget.set(hovered ? 0 : idleY + repelY);
-    rotateTarget.set(hovered ? 0 : idleRotate);
-    scaleTarget.set(hovered ? 1.05 : 1 + proximity * 0.018);
-  });
-
-  return (
-    <motion.div
-      ref={nodeRef}
-      className={`orbit-node absolute rounded-full px-4 py-2 text-sm font-semibold text-[var(--foreground)] shadow-[0_16px_36px_rgba(91,134,171,0.16)] ${node.className}`}
-      style={{ x, y, rotate, scale }}
-      onPointerEnter={() => {
-        if (pointerStateRef.current.fine && !reducedMotion) {
-          setHovered(true);
-        }
-      }}
-      onPointerLeave={() => setHovered(false)}
-    >
-      {node.label}
-    </motion.div>
-  );
-}
-
-function OrbitCenter({
-  pointerX,
-  pointerY,
-  pointerStateRef,
-}: Pick<OrbitNodePillProps, "pointerX" | "pointerY" | "pointerStateRef">) {
-  const centerRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-  const xTarget = useMotionValue(0);
-  const yTarget = useMotionValue(0);
-  const scaleTarget = useMotionValue(1);
-
-  const x = useSpring(xTarget, { stiffness: 80, damping: 22, mass: 1 });
-  const y = useSpring(yTarget, { stiffness: 80, damping: 22, mass: 1 });
-  const scale = useSpring(scaleTarget, { stiffness: 90, damping: 24, mass: 1 });
-
-  useAnimationFrame((time) => {
-    if (reducedMotion) {
-      xTarget.set(0);
-      yTarget.set(0);
-      scaleTarget.set(1);
-      return;
-    }
-
-    const cycle = (time / 7200) * Math.PI * 2;
-    let pointerXOffset = 0;
-    let pointerYOffset = 0;
-    let proximity = 0;
-
-    if (pointerStateRef.current.active && pointerStateRef.current.fine) {
-      const rect = centerRef.current?.getBoundingClientRect();
-
-      if (rect) {
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        const deltaX = pointerX.get() - centerX;
-        const deltaY = pointerY.get() - centerY;
-        const distance = Math.max(Math.hypot(deltaX, deltaY), 1);
-
-        proximity = Math.max(0, 1 - distance / 240);
-        pointerXOffset = (deltaX / distance) * proximity * 8;
-        pointerYOffset = (deltaY / distance) * proximity * 8;
-      }
-    }
-
-    xTarget.set(Math.sin(cycle) * 5 + pointerXOffset);
-    yTarget.set(Math.cos(cycle * 0.83) * 7 + pointerYOffset);
-    scaleTarget.set(1 + Math.sin(cycle * 0.72) * 0.02 + proximity * 0.01);
-  });
-
-  return (
-    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-      <motion.div
-        ref={centerRef}
-        className="soft-sheen grid size-40 place-items-center rounded-full border border-white shadow-[0_28px_70px_rgba(91,134,171,0.22),inset_0_1px_0_rgba(255,255,255,0.9)] sm:size-48"
-        style={{ x, y, scale }}
-      >
-        <div className="grid size-24 place-items-center rounded-full bg-white text-center shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_rgba(98,201,239,0.18)]">
-          <span className="font-mono text-3xl font-bold text-[var(--cyan-deep)]">
-            LN
-          </span>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
-export function OrbitField({ nodes }: OrbitFieldProps) {
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const pointerStateRef = useRef<PointerState>({ active: false, fine: false });
+export function OrbitField({ nodes }: { nodes: OrbitNode[] }) {
+  const fieldRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const finePointerQuery = window.matchMedia("(pointer: fine)");
+    const field = fieldRef.current;
+    if (!field) return;
 
-    const syncPointer = () => {
-      pointerStateRef.current.fine = finePointerQuery.matches;
+    const pills = Array.from(field.querySelectorAll<HTMLElement>("[data-orbit-pill]"));
+    const hubElement = field.querySelector<HTMLElement>(".orbit-hub");
+    const interactive = window.matchMedia("(min-width: 640px) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let dispose = () => {};
+
+    function setup() {
+      dispose();
+      if (!field || !interactive.matches) return;
+
+      const center = field.clientWidth / 2;
+      const radius = center - 8;
+      if (radius < 180) return;
+      const engine = Engine.create({ gravity: { x: 0, y: 0 } });
+      // Tangent wall segments form the circular boundary without a canvas.
+      const wallCount = 32;
+      const walls = Array.from({ length: wallCount }, (_, i) => {
+        const angle = i * Math.PI * 2 / wallCount;
+        return Bodies.rectangle(
+          center + Math.cos(angle) * (radius + 12),
+          center + Math.sin(angle) * (radius + 12),
+          24,
+          2 * (radius + 12) * Math.tan(Math.PI / wallCount) + 3,
+          { angle, isStatic: true },
+        );
+      });
+      const hubRadius = (hubElement?.offsetWidth ?? 128) / 2;
+      const hub = Bodies.circle(center, center, hubRadius + 3, { isStatic: true });
+      const sizes = pills.map((pill) => ({ width: pill.offsetWidth, height: pill.offsetHeight }));
+      const bodies = pills.map((pill, i) => {
+        const angle = (i / pills.length - 0.25) * Math.PI * 2;
+        const distance = radius * 0.7;
+        const { width, height } = sizes[i];
+        const body = Bodies.rectangle(
+          center + Math.cos(angle) * distance,
+          center + Math.sin(angle) * distance,
+          width, height,
+          { chamfer: { radius: height / 2 }, restitution: 0.74, friction: 0, frictionAir: 0.016, inertia: Infinity },
+        );
+        Body.setVelocity(body, { x: -Math.sin(angle) * 0.35, y: Math.cos(angle) * 0.35 });
+        return body;
+      });
+      Composite.add(engine.world, [...walls, hub, ...bodies]);
+
+      let previous: { x: number; y: number; time: number } | undefined;
+      function push(event: PointerEvent) {
+        if (event.pointerType === "touch" || !field) return;
+        const rect = field.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const last = previous;
+        previous = { x, y, time: event.timeStamp };
+        if (!last) return;
+        const dx = x - last.x;
+        const dy = y - last.y;
+        const travel = Math.hypot(dx, dy);
+        if (travel < 0.5) return;
+        const speed = Math.min(2.8, travel / Math.max(4, event.timeStamp - last.time));
+        const reach = 42 + speed * 10;
+        for (const body of bodies) {
+          const along = Math.max(0, Math.min(1, ((body.position.x - last.x) * dx + (body.position.y - last.y) * dy) / (travel * travel)));
+          const awayX = body.position.x - last.x - dx * along;
+          const awayY = body.position.y - last.y - dy * along;
+          const distance = Math.hypot(awayX, awayY);
+          if (distance >= reach) continue;
+          const strength = speed * 0.8 * (1 - distance / reach);
+          Body.setVelocity(body, {
+            x: body.velocity.x + (dx / travel + awayX / reach) * strength,
+            y: body.velocity.y + (dy / travel + awayY / reach) * strength,
+          });
+        }
+      }
+
+      function clearPointer() { previous = undefined; }
+      let frame = 0;
+      let lastFrame = 0;
+      function tick(time: number) {
+        if (time - lastFrame >= 1000 / 120) {
+          Engine.update(engine, Math.min(1000 / 60, time - lastFrame));
+          lastFrame = time;
+          bodies.forEach((body, i) => {
+            const speed = Body.getSpeed(body);
+            if (speed < 1) {
+              const phase = time / (1700 + i * 110) + i * 2.4;
+              const drift = (1 - speed) * 0.022;
+              Body.setVelocity(body, {
+                x: body.velocity.x + Math.cos(phase) * drift,
+                y: body.velocity.y + Math.sin(phase) * drift,
+              });
+            }
+            if (speed > 10) Body.setSpeed(body, 10);
+            const dx = body.position.x - center;
+            const dy = body.position.y - center;
+            // Recover a pill if a resize or a pileup pushes it through a wall.
+            if (Math.hypot(dx, dy) > radius) {
+              Body.setPosition(body, { x: center + dx * 0.7, y: center + dy * 0.7 });
+            }
+            const { width, height } = sizes[i];
+            pills[i].style.transform = `translate3d(${body.position.x - width / 2}px, ${body.position.y - height / 2}px, 0)`;
+          });
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      field.dataset.physics = "active";
+      field.addEventListener("pointermove", push);
+      field.addEventListener("pointerleave", clearPointer);
+      frame = requestAnimationFrame(tick);
+      dispose = () => {
+        cancelAnimationFrame(frame);
+        field.removeEventListener("pointermove", push);
+        field.removeEventListener("pointerleave", clearPointer);
+        delete field.dataset.physics;
+        pills.forEach((pill) => pill.style.removeProperty("transform"));
+        Engine.clear(engine);
+      };
+    }
+
+    const observer = new ResizeObserver(setup);
+    observer.observe(field);
+    interactive.addEventListener("change", setup);
+    return () => {
+      observer.disconnect();
+      interactive.removeEventListener("change", setup);
+      dispose();
     };
-
-    syncPointer();
-    finePointerQuery.addEventListener("change", syncPointer);
-
-    return () => finePointerQuery.removeEventListener("change", syncPointer);
   }, []);
 
   return (
-    <div
-      className="relative mx-auto aspect-square w-full max-w-[36rem]"
-      aria-label="Technology map"
-      onPointerMove={(event) => {
-        if (!pointerStateRef.current.fine) {
-          return;
-        }
-
-        pointerStateRef.current.active = true;
-        pointerX.set(event.clientX);
-        pointerY.set(event.clientY);
-      }}
-      onPointerLeave={() => {
-        pointerStateRef.current.active = false;
-      }}
-    >
-      <div className="absolute inset-8 rounded-full border border-dashed border-[rgba(22,126,166,0.22)]" />
-      <div className="absolute inset-20 rounded-full border border-[rgba(155,140,255,0.18)]" />
-
-      <OrbitCenter
-        pointerX={pointerX}
-        pointerY={pointerY}
-        pointerStateRef={pointerStateRef}
-      />
-
-      {nodes.map((node, index) => (
-        <OrbitNodePill
-          key={node.label}
-          node={node}
-          index={index}
-          pointerX={pointerX}
-          pointerY={pointerY}
-          pointerStateRef={pointerStateRef}
-        />
+    <div ref={fieldRef} className="orbit-field relative mx-auto aspect-square w-full max-w-[36rem]" aria-label="Technology map">
+      <div className="orbit-boundary pointer-events-none absolute inset-8 rounded-full border border-dashed border-[rgba(22,126,166,0.22)]" />
+      <div className="pointer-events-none absolute inset-[20%] rounded-full border border-[rgba(155,140,255,0.18)]" />
+      <div className="orbit-hub soft-sheen pointer-events-none absolute left-1/2 top-1/2 grid size-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white shadow-[0_28px_70px_rgba(91,134,171,0.22)] sm:size-32">
+        <span className="font-mono text-3xl font-bold text-[var(--cyan-deep)]">LN</span>
+      </div>
+      {nodes.map((node) => (
+        <div key={node.label} data-orbit-pill className={`orbit-node absolute whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-semibold text-[var(--foreground)] shadow-[0_16px_36px_rgba(91,134,171,0.16)] sm:px-4 sm:text-sm ${node.className}`}>
+          {node.label}
+        </div>
       ))}
-
     </div>
   );
 }

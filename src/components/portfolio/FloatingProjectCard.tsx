@@ -7,6 +7,7 @@ type FloatingProjectCardProps = {
   children: ReactNode;
   className: string;
   index: number;
+  wrapperClassName?: string;
 };
 
 const spring = { stiffness: 245, damping: 26 };
@@ -15,6 +16,7 @@ export function FloatingProjectCard({
   children,
   className,
   index,
+  wrapperClassName,
 }: FloatingProjectCardProps) {
   const reduceMotion = useReducedMotion();
   const x = useSpring(0, spring);
@@ -39,7 +41,7 @@ export function FloatingProjectCard({
   }
 
   return (
-    <div onPointerMove={repel} onPointerLeave={reset} onPointerCancel={reset}>
+    <div className={wrapperClassName} onPointerMove={repel} onPointerLeave={reset} onPointerCancel={reset}>
       <motion.article
         className={className}
         style={{

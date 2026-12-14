@@ -7,11 +7,11 @@ export function ResumeContact() {
   return (
     <section
       id="resume"
-      className="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-8"
+      className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-24 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         <InViewReveal className="premium-reveal grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
-          <div className="premium-panel rounded-[2.5rem] bg-white/82 p-7 shadow-[0_28px_80px_rgba(91,134,171,0.14)]">
+          <div className="premium-panel rounded-[2.5rem] bg-white/82 p-5 sm:p-7 shadow-[0_28px_80px_rgba(91,134,171,0.14)]">
             <SectionHeading
               eyebrow="Resume"
               title="Want the one-page version?"
@@ -28,7 +28,7 @@ export function ResumeContact() {
 
           <div
             id="contact"
-            className="premium-panel rounded-[3rem] bg-gradient-to-br from-white via-[#f7fcff] to-[var(--surface-lavender)] p-7 shadow-[0_30px_90px_rgba(91,134,171,0.16)]"
+            className="premium-panel rounded-[3rem] bg-gradient-to-br from-white via-[#f7fcff] to-[var(--surface-lavender)] p-5 sm:p-7 shadow-[0_30px_90px_rgba(91,134,171,0.16)]"
           >
             <SectionHeading
               eyebrow="Contact"
@@ -62,7 +62,7 @@ export function ResumeContact() {
               </div>
             </address>
 
-            <div className="mt-6 space-y-2 text-sm leading-6 text-[var(--ink-muted)]">
+            <div className="mt-6 break-words space-y-2 text-sm leading-6 text-[var(--ink-muted)]">
               <p>
                 Email:{" "}
                 <a className="font-medium text-[var(--foreground)]" href={`mailto:${profile.email}`}>

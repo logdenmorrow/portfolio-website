@@ -1,10 +1,11 @@
 import { experience } from "@/data/experience";
+import { FloatingProjectCard } from "./FloatingProjectCard";
 import { SectionHeading } from "./SectionHeading";
 import { TimelineReveal } from "./TimelineReveal";
 
 export function Experience() {
   return (
-    <section id="experience" className="bg-white/62 py-24">
+    <section id="experience" className="section-drift relative isolate overflow-hidden bg-white/62 py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Work"
@@ -16,11 +17,13 @@ export function Experience() {
           <div className="relative">
             <div className="timeline-line absolute left-4 top-3 hidden h-[calc(100%-1.5rem)] w-1 origin-top rounded-full bg-gradient-to-b from-[var(--cyan)] via-[var(--lavender)] to-[var(--pink)] md:block" />
 
-            <div className="space-y-7 md:pl-14">
-              {experience.map((entry) => (
-                <article
+            <div className="space-y-8 px-0 md:space-y-14 md:pl-14">
+              {experience.map((entry, index) => (
+                <FloatingProjectCard
                   key={`${entry.organization}-${entry.role}-${entry.dates}`}
-                  className={`experience-workspace-entry timeline-entry relative rounded-[2rem] bg-white/82 p-6 shadow-[0_22px_70px_rgba(91,134,171,0.12)] ${
+                  index={index}
+                  className="experience-workspace-entry workspace-card-float relative rounded-[2rem] bg-white/82 p-6 shadow-[0_22px_70px_rgba(91,134,171,0.12)]"
+                  wrapperClassName={`timeline-entry ${
                     entry.compact ? "md:ml-10" : ""
                   }`}
                 >
@@ -74,7 +77,7 @@ export function Experience() {
                       ))}
                     </ul>
                   ) : null}
-                </article>
+                </FloatingProjectCard>
               ))}
             </div>
           </div>
