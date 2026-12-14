@@ -5,7 +5,7 @@ export const projects: Project[] = [
     id: "narrow-path",
     slug: "narrow-path",
     title: "The Narrow Path",
-    eyebrow: "Main build",
+    eyebrow: "Personal PWA",
     status: "Production PWA",
     summary:
       "A Catholic PWA that started as a Codex experiment and turned into a full app.",
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     id: "sccm-deployment",
     slug: "sccm-deployment",
     title: "SCCM / Windows Deployment",
-    eyebrow: "Endpoint work",
+    eyebrow: "SCCM Endpoint Management",
     status: "Professional systems work",
     summary:
       "Built a complete SCCM/PXE deployment workflow for 30 new gaming laptops.",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     id: "kmk-windows-25h2",
     slug: "kmk-windows-25h2",
     title: "Windows 11 Enterprise Upgrade to 25H2",
-    eyebrow: "KMK Law",
+    eyebrow: "Windows Upgrades",
     status: "Deployment engineering",
     summary:
       "I led KMK Law’s upgrade to Windows 11 Enterprise 25H2. The firm had devices running 22H2, 23H2, and 24H2, so the project meant bringing several versions of Windows onto one standard. I built a task sequence for in place upgrades so that devices would not need to be freshly imaged and also built a task sequence for freshly imaged, new devices to keep everything standard firm wide.",
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     id: "kmk-modern-standby",
     slug: "kmk-modern-standby",
     title: "Laptop Battery Drain Investigation",
-    eyebrow: "KMK Law",
+    eyebrow: "Hardware Diagnostics",
     status: "Employee pilot",
     summary:
       "I investigated why Lenovo ThinkPads were draining their batteries while asleep and built a fix to test on employee laptops.",
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     id: "kmk-cisco-call-screening",
     slug: "kmk-cisco-call-screening",
     title: "Call Screening for a Direct Office Line",
-    eyebrow: "KMK Law",
+    eyebrow: "Phone Server Configuration",
     status: "Deployed",
     summary:
       "I built and deployed a screening prompt for an employee who was getting frequent unwanted calls.",
