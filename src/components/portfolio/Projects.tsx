@@ -31,7 +31,7 @@ export function Projects() {
             <p className="mt-5 max-w-2xl text-xl leading-8 text-[var(--ink-soft)]">
               {featuredProject.summary}
             </p>
-            <div className="mt-4 max-w-2xl space-y-4 text-base leading-7 text-[var(--ink-muted)]">
+            <div className="mt-4 max-w-2xl space-y-4 text-base leading-7 text-[var(--ink-soft)]">
               {featuredProject.description.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -76,7 +76,7 @@ export function Projects() {
                 <p className="mt-5 text-lg leading-7 text-[var(--ink-soft)]">
                   {project.summary}
                 </p>
-                <div className="mt-3 space-y-3 text-sm leading-7 text-[var(--ink-muted)]">
+                <div className="mt-3 space-y-3 text-base leading-7 text-[var(--ink-soft)]">
                   {project.description.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
